@@ -1,0 +1,45 @@
+<h2 style="color: #1e293b; font-size: 20px; margin-bottom: 8px;">Powder Alert!</h2>
+<p style="color: #475569; font-size: 14px; margin-bottom: 24px;">
+  Fresh snow is forecasted at <%= @alerts.size %> of your subscribed resort<%= 's' if @alerts.size > 1 %>.
+</p>
+
+<% @alerts.each do |alert| %>
+  <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 16px;">
+    <h3 style="color: #1e293b; font-size: 16px; margin: 0 0 4px 0;">
+      <%= alert[:resort].name %>
+    </h3>
+    <p style="color: #94a3b8; font-size: 12px; margin: 0 0 16px 0;">
+      <%= alert[:resort].country %> · <%= alert[:resort].continent %>
+    </p>
+
+    <table style="width: 100%; border-collapse: collapse;">
+      <tr>
+        <td style="padding: 8px 16px 8px 0;">
+          <span style="color: #94a3b8; font-size: 11px; text-transform: uppercase;">3-day snowfall</span><br>
+          <strong style="color: #2563eb; font-size: 18px;"><%= alert[:snowfall_3day].round(1) %>cm</strong>
+        </td>
+        <td style="padding: 8px 16px 8px 0;">
+          <span style="color: #94a3b8; font-size: 11px; text-transform: uppercase;">Snow depth</span><br>
+          <strong style="color: #1e293b; font-size: 18px;"><%= alert[:snow_depth] ? "#{alert[:snow_depth].round}cm" : "—" %></strong>
+        </td>
+        <td style="padding: 8px 16px 8px 0;">
+          <span style="color: #94a3b8; font-size: 11px; text-transform: uppercase;">Temp</span><br>
+          <strong style="color: #1e293b; font-size: 18px;"><%= alert[:temperature] ? "#{alert[:temperature].round(1)}°C" : "—" %></strong>
+        </td>
+        <td style="padding: 8px 0;">
+          <span style="color: #94a3b8; font-size: 11px; text-transform: uppercase;">Avalanche risk</span><br>
+          <strong style="font-size: 14px; color:
+            <% case alert[:avalanche_risk]
+               when 'low' then %>#15803d<% when 'moderate' then %>#a16207<% when 'high' then %>#c2410c<% when 'extreme' then %>#dc2626<% end %>;">
+            <%= alert[:avalanche_risk]&.capitalize || "—" %>
+          </strong>
+        </td>
+      </tr>
+    </table>
+  </div>
+<% end %>
+
+<p style="color: #94a3b8; font-size: 12px; margin-top: 24px;">
+  You receive this email because you subscribed to these resorts on MySnow.<br>
+  To stop receiving alerts, unsubscribe from the resort on the website.
+</p>

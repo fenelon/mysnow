@@ -1,0 +1,17 @@
+POWDER ALERT!
+=============
+
+Fresh snow is forecasted at <%= @alerts.size %> of your subscribed resort<%= 's' if @alerts.size > 1 %>.
+
+<% @alerts.each do |alert| %>
+<%= alert[:resort].name %> (<%= alert[:resort].country %>)
+  3-day snowfall: <%= alert[:snowfall_3day].round(1) %>cm
+  Snow depth: <%= alert[:snow_depth] ? "#{alert[:snow_depth].round}cm" : "—" %>
+  Temperature: <%= alert[:temperature] ? "#{alert[:temperature].round(1)}°C" : "—" %>
+  Wind: <%= alert[:wind_speed] ? "#{alert[:wind_speed].round} km/h" : "—" %>
+  Avalanche risk: <%= alert[:avalanche_risk]&.capitalize || "—" %>
+
+<% end %>
+---
+You receive this email because you subscribed to these resorts on MySnow.
+To stop receiving alerts, unsubscribe from the resort on the website.

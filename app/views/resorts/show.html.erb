@@ -1,0 +1,198 @@
+<div class="mb-6">
+  <%= link_to "← All resorts", resorts_path, class: "text-sm text-blue-600 hover:text-blue-800" %>
+</div>
+
+<div class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 mb-8">
+  <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-6">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900"><%= @resort.name %></h1>
+      <p class="text-slate-500 mt-1"><%= @resort.country %> · <%= @resort.continent %></p>
+    </div>
+    <div class="flex items-center gap-3">
+      <% if @resort.price.present? %>
+        <span class="text-lg font-semibold text-slate-700 bg-slate-100 px-3 py-1 rounded-lg">€<%= @resort.price.to_i %>/day</span>
+      <% end %>
+      <% if authenticated? %>
+        <% subscription = Current.user.subscriptions.find_by(resort: @resort) %>
+        <% if subscription %>
+          <%= button_to "Unsubscribe", subscription_path(subscription), method: :delete, class: "text-sm font-medium text-red-600 hover:text-red-800 border border-red-200 rounded-lg px-4 py-2" %>
+        <% else %>
+          <%= button_to "Subscribe to alerts", subscriptions_path(resort_id: @resort.id), class: "text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg px-4 py-2" %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <% if @resort.season.present? %>
+    <p class="text-sm text-slate-500 mb-6">Season: <span class="text-slate-700 font-medium"><%= @resort.season %></span></p>
+  <% end %>
+
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-8">
+    <div>
+      <p class="text-xs text-slate-400 uppercase tracking-wide">Highest point</p>
+      <p class="text-lg font-semibold text-slate-800"><%= @resort.highest_point ? "#{@resort.highest_point}m" : "—" %></p>
+    </div>
+    <div>
+      <p class="text-xs text-slate-400 uppercase tracking-wide">Lowest point</p>
+      <p class="text-lg font-semibold text-slate-800"><%= @resort.lowest_point ? "#{@resort.lowest_point}m" : "—" %></p>
+    </div>
+    <div>
+      <p class="text-xs text-slate-400 uppercase tracking-wide">Vertical drop</p>
+      <p class="text-lg font-semibold text-slate-800"><%= @resort.vertical_drop ? "#{@resort.vertical_drop}m" : "—" %></p>
+    </div>
+    <div>
+      <p class="text-xs text-slate-400 uppercase tracking-wide">Longest run</p>
+      <p class="text-lg font-semibold text-slate-800"><%= @resort.longest_run ? "#{@resort.longest_run}km" : "—" %></p>
+    </div>
+  </div>
+
+  <h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-4">Slopes</h2>
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-8">
+    <div>
+      <p class="text-xs text-green-600">Beginner</p>
+      <p class="text-lg font-semibold text-slate-800"><%= @resort.beginner_slopes || "—" %></p>
+    </div>
+    <div>
+      <p class="text-xs text-blue-600">Intermediate</p>
+      <p class="text-lg font-semibold text-slate-800"><%= @resort.intermediate_slopes || "—" %></p>
+    </div>
+    <div>
+      <p class="text-xs text-red-600">Difficult</p>
+      <p class="text-lg font-semibold text-slate-800"><%= @resort.difficult_slopes || "—" %></p>
+    </div>
+    <div>
+      <p class="text-xs text-slate-400">Total</p>
+      <p class="text-lg font-semibold text-slate-800"><%= @resort.total_slopes || "—" %></p>
+    </div>
+  </div>
+
+  <h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-4">Lifts</h2>
+  <div class="grid grid-cols-2 sm:grid-cols-5 gap-6 mb-8">
+    <div>
+      <p class="text-xs text-slate-400">Surface</p>
+      <p class="text-lg font-semibold text-slate-800"><%= @resort.surface_lifts || "—" %></p>
+    </div>
+    <div>
+      <p class="text-xs text-slate-400">Chair</p>
+      <p class="text-lg font-semibold text-slate-800"><%= @resort.chair_lifts || "—" %></p>
+    </div>
+    <div>
+      <p class="text-xs text-slate-400">Gondola</p>
+      <p class="text-lg font-semibold text-slate-800"><%= @resort.gondola_lifts || "—" %></p>
+    </div>
+    <div>
+      <p class="text-xs text-slate-400">Total</p>
+      <p class="text-lg font-semibold text-slate-800"><%= @resort.total_lifts || "—" %></p>
+    </div>
+    <div>
+      <p class="text-xs text-slate-400">Capacity</p>
+      <p class="text-lg font-semibold text-slate-800"><%= @resort.lift_capacity ? number_with_delimiter(@resort.lift_capacity) : "—" %></p>
+    </div>
+  </div>
+
+  <h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-4">Amenities</h2>
+  <div class="flex flex-wrap gap-2">
+    <% if @resort.child_friendly %>
+      <span class="text-xs font-medium bg-green-100 text-green-700 px-2.5 py-1 rounded-full">Child friendly</span>
+    <% end %>
+    <% if @resort.snowparks %>
+      <span class="text-xs font-medium bg-purple-100 text-purple-700 px-2.5 py-1 rounded-full">Snow parks</span>
+    <% end %>
+    <% if @resort.nightskiing %>
+      <span class="text-xs font-medium bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-full">Night skiing</span>
+    <% end %>
+    <% if @resort.summer_skiing %>
+      <span class="text-xs font-medium bg-amber-100 text-amber-700 px-2.5 py-1 rounded-full">Summer skiing</span>
+    <% end %>
+    <% if @resort.snow_cannons.present? && @resort.snow_cannons > 0 %>
+      <span class="text-xs font-medium bg-sky-100 text-sky-700 px-2.5 py-1 rounded-full"><%= @resort.snow_cannons %> snow cannons</span>
+    <% end %>
+  </div>
+</div>
+
+<% if @weather %>
+  <div class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-lg font-bold text-slate-900">Current Weather</h2>
+      <% if @weather.avalanche_risk.present? %>
+        <span class="text-sm font-medium px-3 py-1 rounded-full
+          <%= case @weather.avalanche_risk
+              when 'low' then 'bg-green-100 text-green-700'
+              when 'moderate' then 'bg-yellow-100 text-yellow-700'
+              when 'high' then 'bg-orange-100 text-orange-700'
+              when 'extreme' then 'bg-red-100 text-red-700'
+              end %>">
+          Avalanche risk: <%= @weather.avalanche_risk.capitalize %>
+        </span>
+      <% end %>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-6">
+      <div>
+        <p class="text-xs text-slate-400 uppercase tracking-wide">Temperature</p>
+        <p class="text-lg font-semibold text-slate-800"><%= @weather.temperature ? "#{@weather.temperature.round(1)}°C" : "—" %></p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-400 uppercase tracking-wide">Wind speed</p>
+        <p class="text-lg font-semibold text-slate-800"><%= @weather.wind_speed ? "#{@weather.wind_speed.round} km/h" : "—" %></p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-400 uppercase tracking-wide">Snow depth</p>
+        <p class="text-lg font-semibold text-slate-800"><%= @weather.snow_depth ? "#{@weather.snow_depth.round}cm" : "—" %></p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-400 uppercase tracking-wide">Freezing level</p>
+        <p class="text-lg font-semibold text-slate-800"><%= @weather.freezing_level ? "#{@weather.freezing_level.round}m" : "—" %></p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
+      <div>
+        <p class="text-xs text-slate-400 uppercase tracking-wide">Snowfall today</p>
+        <p class="text-lg font-semibold text-slate-800"><%= @weather.snowfall_today ? "#{@weather.snowfall_today.round(1)}cm" : "—" %></p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-400 uppercase tracking-wide">3-day snowfall</p>
+        <p class="text-lg font-semibold <%= @weather.powder_alert? ? 'text-blue-600' : 'text-slate-800' %>">
+          <%= @weather.snowfall_3day ? "#{@weather.snowfall_3day.round(1)}cm" : "—" %>
+          <% if @weather.powder_alert? %>
+            <span class="text-xs ml-1">❄️ Powder Alert!</span>
+          <% end %>
+        </p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-400 uppercase tracking-wide">Temp range</p>
+        <p class="text-lg font-semibold text-slate-800">
+          <% if @weather.temp_min_today && @weather.temp_max_today %>
+            <%= @weather.temp_min_today.round %>° / <%= @weather.temp_max_today.round %>°C
+          <% else %>
+            —
+          <% end %>
+        </p>
+      </div>
+    </div>
+
+    <% if @weather.daily_data.present? %>
+      <div class="mt-8">
+        <h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-4">7-Day Forecast</h3>
+        <div class="grid grid-cols-7 gap-2">
+          <% @weather.daily_data["time"]&.each_with_index do |date, i| %>
+            <div class="text-center bg-slate-50 rounded-lg p-3">
+              <p class="text-xs text-slate-400 mb-1"><%= Date.parse(date).strftime("%a") %></p>
+              <p class="text-sm font-semibold text-blue-600">
+                <%= @weather.daily_data["snowfall_sum"] ? "#{@weather.daily_data["snowfall_sum"][i].round(1)}cm" : "—" %>
+              </p>
+              <p class="text-xs text-slate-500 mt-1">
+                <% if @weather.daily_data["temperature_2m_min"] && @weather.daily_data["temperature_2m_max"] %>
+                  <%= @weather.daily_data["temperature_2m_min"][i].round %>° / <%= @weather.daily_data["temperature_2m_max"][i].round %>°
+                <% end %>
+              </p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <p class="text-xs text-slate-400 mt-4">Updated: <%= @weather.fetched_at&.strftime("%b %d, %H:%M UTC") %></p>
+  </div>
+<% end %>

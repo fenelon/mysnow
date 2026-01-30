@@ -18,7 +18,16 @@ gem "stimulus-rails"
 gem "jbuilder"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
-# gem "bcrypt", "~> 3.1.7"
+gem "bcrypt", "~> 3.1.7"
+
+# Tailwind CSS 4 via standalone executable
+gem "tailwindcss-rails"
+
+# Inline CSS in emails
+gem "premailer-rails"
+
+# CSV parsing (no longer default gem in Ruby 3.4+)
+gem "csv"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
@@ -57,6 +66,9 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+
+  # Preview emails in the browser instead of sending them
+  gem "letter_opener"
 end
 
 group :test do

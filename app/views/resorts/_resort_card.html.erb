@@ -1,0 +1,73 @@
+<%= turbo_frame_tag dom_id(resort) do %>
+  <div class="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-md transition-shadow">
+    <div class="flex justify-between items-start mb-3">
+      <div>
+        <%= link_to resort.name, resort_path(resort), class: "text-base font-semibold text-slate-900 hover:text-blue-600", data: { turbo_frame: "_top" } %>
+        <p class="text-xs text-slate-500 mt-0.5"><%= resort.country %> · <%= resort.continent %></p>
+      </div>
+      <% if resort.price.present? %>
+        <span class="text-sm font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded">€<%= resort.price.to_i %></span>
+      <% end %>
+    </div>
+
+    <div class="grid grid-cols-3 gap-3 text-center mb-3">
+      <div>
+        <p class="text-xs text-slate-400">Slopes</p>
+        <p class="text-sm font-semibold text-slate-700"><%= resort.total_slopes || "—" %></p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-400">Lifts</p>
+        <p class="text-sm font-semibold text-slate-700"><%= resort.total_lifts || "—" %></p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-400">Top</p>
+        <p class="text-sm font-semibold text-slate-700"><%= resort.highest_point ? "#{resort.highest_point}m" : "—" %></p>
+      </div>
+    </div>
+
+    <% weather = resort.latest_weather %>
+    <% if weather %>
+      <div class="border-t border-slate-100 pt-3 mt-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div>
+              <p class="text-xs text-slate-400">Snow depth</p>
+              <p class="text-sm font-semibold text-slate-700"><%= weather.snow_depth_cm ? "#{weather.snow_depth_cm.round}cm" : "—" %></p>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400">3-day snow</p>
+              <p class="text-sm font-semibold <%= weather.powder_alert? ? 'text-blue-600' : 'text-slate-700' %>">
+                <%= weather.snowfall_3day ? "#{weather.snowfall_3day.round}cm" : "—" %>
+                <% if weather.powder_alert? %>
+                  <span class="text-xs">❄️</span>
+                <% end %>
+              </p>
+            </div>
+          </div>
+          <% if weather.avalanche_risk.present? %>
+            <span class="text-xs font-medium px-2 py-0.5 rounded-full
+              <%= case weather.avalanche_risk
+                  when 'low' then 'bg-green-100 text-green-700'
+                  when 'moderate' then 'bg-yellow-100 text-yellow-700'
+                  when 'high' then 'bg-orange-100 text-orange-700'
+                  when 'extreme' then 'bg-red-100 text-red-700'
+                  end %>">
+              <%= weather.avalanche_risk.capitalize %>
+            </span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <% if authenticated? %>
+      <div class="border-t border-slate-100 pt-3 mt-3">
+        <% subscription = Current.user.subscriptions.find_by(resort: resort) %>
+        <% if subscription %>
+          <%= button_to "Unsubscribe", subscription_path(subscription), method: :delete, class: "w-full text-center text-sm font-medium text-red-600 hover:text-red-800 py-1" %>
+        <% else %>
+          <%= button_to "Subscribe", subscriptions_path(resort_id: resort.id), class: "w-full text-center text-sm font-medium text-blue-600 hover:text-blue-800 py-1" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

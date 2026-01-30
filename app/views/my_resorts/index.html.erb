@@ -1,0 +1,17 @@
+<div class="mb-8">
+  <h1 class="text-3xl font-bold text-slate-900 mb-2">My Resorts</h1>
+  <p class="text-slate-500">Resorts you're subscribed to for powder alerts.</p>
+</div>
+
+<% if @resorts.empty? %>
+  <div class="text-center py-16">
+    <p class="text-slate-400 mb-4">You haven't subscribed to any resorts yet.</p>
+    <%= link_to "Browse resorts", resorts_path, class: "text-blue-600 hover:text-blue-800 font-medium" %>
+  </div>
+<% else %>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <% @resorts.each do |resort| %>
+      <%= render "resorts/resort_card", resort: resort %>
+    <% end %>
+  </div>
+<% end %>

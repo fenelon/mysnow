@@ -1,0 +1,20 @@
+<div class="max-w-md mx-auto mt-16">
+  <div class="bg-white rounded-xl border border-slate-200 p-8">
+    <h1 class="text-2xl font-bold text-slate-900 mb-2 text-center">Sign in to MySnow</h1>
+    <p class="text-sm text-slate-500 text-center mb-8">We'll send you a magic link to sign in — no password needed.</p>
+
+    <%= form_with url: magic_link_path, method: :post, class: "space-y-4" do |f| %>
+      <div>
+        <%= f.label :email_address, "Email address", class: "block text-sm font-medium text-slate-700 mb-1" %>
+        <%= f.email_field :email_address,
+          required: true,
+          autofocus: true,
+          autocomplete: "email",
+          placeholder: "you@example.com",
+          class: "w-full rounded-lg border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" %>
+      </div>
+
+      <%= f.submit "Send magic link", class: "w-full bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg px-4 py-2.5 text-sm cursor-pointer transition-colors" %>
+    <% end %>
+  </div>
+</div>
